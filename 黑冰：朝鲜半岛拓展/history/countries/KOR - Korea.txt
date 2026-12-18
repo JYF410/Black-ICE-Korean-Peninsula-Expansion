@@ -6,8 +6,6 @@ set_war_support = 0.3
 
 set_research_slots = 2
 
-set_country_flag = SOV_armor #开局加载苏联坦克科研
-set_country_flag = SOV_air #开局加载苏联飞机科研
 set_country_flag = ai_country_logic #启用AI调度，加载d_ai_logic/KOR
 set_country_flag = ai_has_air_production #启用AI飞机生产，加载位置common\ai_strategy\_ai_AIR_PRODUCTION_strategies.txt
 set_country_flag = ai_production/fighter_equipment #启用AI飞机生产标记

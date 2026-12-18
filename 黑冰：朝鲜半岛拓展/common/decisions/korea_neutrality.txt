@@ -167,7 +167,7 @@ KOR_CHI_Korea_Reconquista = {
 			}
 		}
 		ai_will_do = {
-			factor = 100
+			factor = 0
 		}
 	}
 	#大韩民国临时政府迁至东北京(去除领土的抵抗度)
@@ -219,10 +219,44 @@ KOR_CHI_Korea_Reconquista = {
 			set_country_flag = KOR_neutrality_host_country_decision_completed
 		}
 		ai_will_do = {
-			factor = 100
+			factor = 0
 		}
 	}
-
+	#训练韩国光复军
+	KOR_train_Liberation_Army = {
+		icon = generic_decision
+		on_map_mode = decision_view_only
+		allowed = { tag = KOR }
+		visible = {
+			has_country_flag = KOR_neutrality_civil_war_started
+			has_completed_focus = Korean_Liberation_Army #成立韩国光复军
+		}
+		available = {
+			KOR = {
+				has_war_with = JAP
+				NOT = { 527 = { is_controlled_by = KOR } }
+				has_manpower > 10000
+			}
+			CHI = {
+				has_government = neutrality
+				is_government_in_exile = no
+				has_capitulated = no
+			}
+		}
+		fire_only_once = no #决议可以重复
+		cost = 200
+		days_remove = 60
+		days_re_enable = 1
+		complete_effect = {
+			add_manpower = -10000
+		}
+		remove_effect = {
+			KOR_create_Korean_Liberation_Army_div = yes
+		}
+		ai_will_do = {
+			factor = 85
+		}
+	}
 }
 
 #####################################

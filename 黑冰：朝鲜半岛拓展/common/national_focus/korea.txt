@@ -110,20 +110,12 @@ focus_tree = {
 			}
 		}
 		completion_reward = {
-			add_ideas = foreign_neutral #中立主义
+			add_ideas = foreign_cooperative #合作主义
 			KOR = {
 				unlock_decision_tooltip = {
 					decision = KOR_host_country_decision_01 #解锁决议：请求在中国建立临时政府
 					show_effect_tooltip = no
 				}	
-				unlock_decision_tooltip = {
-					decision = KOR_CHI_move_to_hangzhou #解锁决议：大韩民国临时政府迁至杭州
-					show_effect_tooltip = no
-				}
-				unlock_decision_tooltip = {
-					decision = KOR_CHI_move_to_chongqing #解锁决议：大韩民国临时政府迁至重庆
-					show_effect_tooltip = no
-				}
 			}
 			hidden_effect = {
 				CHI = {
@@ -131,6 +123,14 @@ focus_tree = {
 						target = KOR
 						modifier = different_government #移除：不同的意识形态
 					}
+				}
+				unlock_decision_tooltip = {
+					decision = KOR_CHI_move_to_hangzhou #解锁决议：大韩民国临时政府迁至杭州
+					show_effect_tooltip = no
+				}
+				unlock_decision_tooltip = {
+					decision = KOR_CHI_move_to_chongqing #解锁决议：大韩民国临时政府迁至重庆
+					show_effect_tooltip = no
 				}
 				unlock_decision_tooltip = {
 					decision = KOR_CHI_move_to_dongbeijing #解锁决议：大韩民国临时政府迁至东北京
@@ -229,13 +229,13 @@ focus_tree = {
 			}
 		}
 		completion_reward = {
-			add_ideas = train_high_name #高训练标准
-			add_ideas = foreign_encouraged_name #鼓励对外征募
 			custom_effect_tooltip = Korean_Liberation_Army_completed
 			hidden_effect = {
 				KOR_create_Korean_Liberation_Army_div = yes
-				KOR_create_Korean_Liberation_Army_div = yes
-				KOR_create_Korean_Liberation_Army_div = yes
+			}
+			unlock_decision_tooltip = {
+				decision = KOR_train_Liberation_Army #解锁决议：训练韩国光复军
+				show_effect_tooltip = yes
 			}
 		}
 		ai_will_do = {
@@ -2851,6 +2851,28 @@ focus_tree = {
 			factor = 95
 		}
 	}
+	#动员地方民众
+	focus = {
+		id = KOR_wartime_conscription
+		icon = GFX_KOR_people_support
+		prerequisite = { focus = KOR_SOV_northeast_anti_japanese_guerrillas }
+		relative_position_id = KOR_solid_front_line
+		search_filters = { FOCUS_FILTER_FORTIFICATION }
+		x = 2
+		y = 0
+		cost = 30
+		available = {
+			has_war_with = JAP
+		}
+		completion_reward = {
+			add_war_support = 0.10
+			add_manpower = 20000
+			set_country_flag = KOR_wartime_conscription
+		}
+		ai_will_do = {
+			factor = 85
+		}
+	}
 	#突袭军火库
 	focus = {
 		id = KOR_attack_Japanese_ammunition_depot
@@ -2858,7 +2880,7 @@ focus_tree = {
 		prerequisite = { focus = KOR_SOV_northeast_anti_japanese_guerrillas }
 		relative_position_id = KOR_solid_front_line
 		search_filters = { FOCUS_FILTER_FORTIFICATION }
-		x = 2
+		x = 4
 		y = 0
 		cost = 30
 		available = {
@@ -2925,7 +2947,7 @@ focus_tree = {
 		prerequisite = { focus = KOR_SOV_northeast_anti_japanese_guerrillas }
 		relative_position_id = KOR_solid_front_line
 		search_filters = { FOCUS_FILTER_FORTIFICATION }
-		x = 4
+		x = 6
 		y = 0
 		cost = 30
 		available = {
@@ -2939,19 +2961,22 @@ focus_tree = {
 				816 = {
 					damage_building = {
 						type = rail_way
-						damage = 1
+						damage = 5
+						repair_speed_modifier = -0.5
 					}
 				}
 				751 = {
 					damage_building = {
 						type = rail_way
-						damage = 1
+						damage = 5
+						repair_speed_modifier = -0.5
 					}
 				}
 				525 = {
 					damage_building = {
 						type = rail_way
-						damage = 1
+						damage = 5
+						repair_speed_modifier = -0.5
 					}
 				}
 			}
@@ -2962,19 +2987,22 @@ focus_tree = {
 				816 = {
 					damage_building = {
 						type = rail_way
-						damage = 2
+						damage = 10
+						repair_speed_modifier = -0.9
 					}
 				}
 				751 = {
 					damage_building = {
 						type = rail_way
-						damage = 2
+						damage = 10
+						repair_speed_modifier = -0.9
 					}
 				}
 				525 = {
 					damage_building = {
 						type = rail_way
-						damage = 2
+						damage = 10
+						repair_speed_modifier = -0.9
 					}
 				}
 			}
@@ -3004,20 +3032,22 @@ focus_tree = {
 				811 = {
 					damage_building = {
 						type = rail_way
-						damage = 1
+						damage = 5
+						repair_speed_modifier = -0.5
 					}
 				}
 				756 = {
 					damage_building = {
 						type = rail_way
-						damage = 1
+						damage = 5
+						repair_speed_modifier = -0.5
 					}
 				}
 				MAN = {
-					add_equipment_to_stockpile = { type = motorized_equipment amount = -20 }
+					add_equipment_to_stockpile = { type = motorized_equipment amount = -50 }
 				}
 				KOR = {
-					add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 20 producer = JAP }
+					add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 50 producer = JAP }
 				}
 			}
 			if = {
@@ -3027,50 +3057,27 @@ focus_tree = {
 				811 = {
 					damage_building = {
 						type = rail_way
-						damage = 2
+						damage = 10
+						repair_speed_modifier = -0.9
 					}
 				}
 				756 = {
 					damage_building = {
 						type = rail_way
-						damage = 2
+						damage = 10
+						repair_speed_modifier = -0.9
 					}
 				}
 				MAN = {
-					add_equipment_to_stockpile = { type = motorized_equipment amount = -50 }
-					add_equipment_to_stockpile = { type = train_equipment amount = -5 }
+					add_equipment_to_stockpile = { type = motorized_equipment amount = -200 }
 				}
 				KOR = {
-					add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 50 producer = JAP }
-					add_equipment_to_stockpile = { type = train_equipment_1 amount = 5 producer = JAP }
+					add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 200 producer = JAP }
 				}
 			}
 		}
 		ai_will_do = {
 			factor = 40
-		}
-	}
-	#动员地方民众
-	focus = {
-		id = KOR_wartime_conscription
-		icon = GFX_KOR_people_support
-		prerequisite = { focus = KOR_SOV_northeast_anti_japanese_guerrillas }
-		relative_position_id = KOR_solid_front_line
-		search_filters = { FOCUS_FILTER_FORTIFICATION }
-		x = 6
-		y = 0
-		cost = 30
-		available = {
-			has_war_with = JAP
-		}
-		completion_reward = {
-			add_war_support = 0.10
-			add_ideas = partial_economic_mobilisation_name #部分动员
-			add_ideas = mob_limited_name #局部动员
-			set_country_flag = KOR_wartime_conscription
-		}
-		ai_will_do = {
-			factor = 85
 		}
 	}
 

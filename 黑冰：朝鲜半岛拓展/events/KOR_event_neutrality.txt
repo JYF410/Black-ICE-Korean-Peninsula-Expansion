@@ -49,8 +49,6 @@ country_event = {
 				hidden_effect = {
 					set_victory_points = { province = 7125 value = 5 } #京城
 					set_victory_points = { province = 7221 value = 15 } #仁川
-					set_country_flag = SOV_armor #加载苏联坦克科研
-					set_country_flag = USA_air #加载美国飞机科研
 					add_ideas = foreign_cooperative #合作主义
 					add_ideas = labor_allowed #允许女性工作
 					remove_ideas = kantogun_administration #关东军司令部

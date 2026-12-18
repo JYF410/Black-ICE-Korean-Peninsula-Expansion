@@ -1,4 +1,4 @@
-version="0.74"
+version="0.8"
 tags={
 	"Historical"
 	"Gameplay"
@@ -11,6 +11,6 @@ dependencies={
 }
 name="黑冰：朝鲜半岛拓展"
 picture="thumbnail.png"
-supported_version="1.17.*"
+supported_version="1.20.*"
 path="D:/Steam/steamapps/workshop/content/394360/3642796707"
 remote_file_id="3642796707"
