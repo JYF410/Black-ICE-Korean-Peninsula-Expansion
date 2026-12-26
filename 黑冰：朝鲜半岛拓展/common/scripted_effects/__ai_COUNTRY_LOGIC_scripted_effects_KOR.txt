@@ -6,6 +6,11 @@ d_ai_logic/KOR = {
 	#set_temp_variable = { ai_template_skip = 1 }
 	#仅首次执行：为舰船生产 UI/策略补齐 KOR 的舰种角色数组
 	KOR_ai_naval_roles_startup = yes
+	#旧存档不会重新读取国家历史：补上 BlackICE 空军启动旗标，让 ai_research_fix 正常发放战斗机科技。
+	if = {
+		limit = { NOT = { has_country_flag = ai_start_air_production } }
+		set_country_flag = ai_start_air_production
+	}
 	#激活部队编制策略：common\scripted_effects\_ai_TEMPLATES_scripted_effects_KOR.txt
 	if = {
 		limit = { check_variable = { ai_ignore_templates = 0 } }
@@ -138,6 +143,15 @@ d_ai_logic/KOR = {
 		}
 		############################## BUILD PLANE STRATEGIES #############################
 		################# 只有当AI拥有航空装备和必要的标志时，这些才会被应用 ##################
+		#旧版本历史曾预置 ai_production/fighter_equipment；它是 ai_check_allowed_air_production 的产物旗标。
+		#若旗标在但生产数组中不在，先清掉旗标，让 BlackICE 本次检查重新建数组并正确生成生产权重。
+		if = {
+			limit = {
+				has_country_flag = ai_production/fighter_equipment
+				NOT = { is_in_array = { ai_air_production = token:fighter_equipment } }
+			}
+			clr_country_flag = ai_production/fighter_equipment
+		}
 		set_temp_variable = { RATIO@fighter_equipment 				= 500 } #战斗机
 		set_temp_variable = { RATIO@fighter_alt_equipment 			= 200 } #轻型战斗机
 		set_temp_variable = { RATIO@interceptor_equipment 			=   0 } #截击机
