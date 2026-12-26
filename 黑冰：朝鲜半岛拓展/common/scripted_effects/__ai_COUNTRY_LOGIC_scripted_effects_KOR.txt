@@ -1,16 +1,16 @@
-#本文件和_ai_SHIP_TEMPLATES_scripted_effects_KOR_expanded.txt共同组成可以在游戏UI中对AI国家进行手动生产策略调整的功能
+#本文件和_ai_SHIP_TEMPLATES_scripted_effects_KOR.txt共同组成可以在游戏UI中对AI国家进行手动生产策略调整的功能
 #只有当AI拥有角色模板或模板变量时（_ai_TEMPLATES_scripted_effects.txt），策略功能才会在游戏内生效
 
 ##韩国##
 d_ai_logic/KOR = {
 	#set_temp_variable = { ai_template_skip = 1 }
+	#仅首次执行：为舰船生产 UI/策略补齐 KOR 的舰种角色数组
+	KOR_ai_naval_roles_startup = yes
 	#激活部队编制策略：common\scripted_effects\_ai_TEMPLATES_scripted_effects_KOR.txt
 	if = {
 		limit = { check_variable = { ai_ignore_templates = 0 } }
 		ai_militia_templates/KOR = yes
 		ai_infantry_templates/KOR = yes
-		ai_light_infantry_templates/KOR = yes
-		ai_heavy_infantry_templates/KOR = yes 
 		ai_motorized_templates/KOR = yes
 		ai_light_armor_templates/KOR = yes
 		ai_medium_armor_templates/KOR = yes
@@ -74,15 +74,11 @@ d_ai_logic/KOR = {
 			}
 		}
 	}
-	#海军生产策略(调试中)
+	#海军生产策略
 	if = {
 		limit = {
 			check_variable = { ai_ignore_naval_production = 0 }
 		}
-		ai_naval_CV/KOR = yes
-		ai_naval_BC/KOR = yes
-		ai_naval_CA/KOR = yes
-		ai_naval_CL/KOR = yes
 		ai_naval_DD/KOR = yes
 		ai_naval_SS/KOR = yes
 		ai_switch_escort_to_destroyer = yes
@@ -135,7 +131,7 @@ d_ai_logic/KOR = {
 		}
 		ai_update_ship_production = yes
 	}
-	#空军生产策略(未生效)
+	#空军生产策略
 	if = {
 		limit = {
 			check_variable = { ai_ignore_air_production = 0 }

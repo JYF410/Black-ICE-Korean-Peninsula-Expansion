@@ -144,6 +144,7 @@ KOR_motorized_role = {
                 DIV_HQ_car = 1
 				recon_ac = 1
 				engineer_mot = 1
+				maintenance_company = 1
 				anti_air_car = 1
             }
         }
@@ -224,7 +225,6 @@ KOR_medium_armor_role = {
             base = 20
             modifier = { add = 10 has_country_flag = { flag = ai_medium_armor_template value = 1 } }
         }
-        reinforce_prio = @medium_armor_alt_prio
         can_upgrade_in_field = {
             ai_has_mechanized = yes   
         }
@@ -299,7 +299,7 @@ KOR_marines_role = {
             weight = 0.6
             match_value = 2000
             regiments = {
-                marines = 9
+                marine = 9
                 mountain_artillery_brigade = 3
                 anti_tank_brigade = 1
             }

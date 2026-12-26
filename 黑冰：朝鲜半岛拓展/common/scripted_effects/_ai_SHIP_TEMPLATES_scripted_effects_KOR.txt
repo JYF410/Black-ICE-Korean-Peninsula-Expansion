@@ -1,72 +1,23 @@
-#此效果在游戏启动时和内战时各触发一次，作用范围限定为KOR
-#本文件和__ai_COUNTRY_LOGIC_scripted_effects_KOR_expand.txt共同组成可以在游戏UI中对AI国家进行手动生产策略调整的功能
+#本文件和__ai_COUNTRY_LOGIC_scripted_effects_KOR.txt共同组成可以在游戏UI中对AI国家进行手动生产策略调整的功能
 
-ai_naval_startup = {
-	KOR = {		
-		if = {
-			has_civil_war = yes
-			add_to_array = { ai_ship_roles = token:naval_capital_bc }
-			add_to_array = { ai_ship_roles = token:naval_cruiser_heavy }
-			add_to_array = { ai_ship_roles = token:naval_cruiser_light }
-			add_to_array = { ai_ship_roles = token:naval_screen }			
+#KOR 的舰种角色只初始化一次。
+#不能沿用上游的 ai_naval_startup：同名 scripted_effect 会覆盖整个 BlackICE 的全局启动效果。
+KOR_ai_naval_roles_startup = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = KOR_ai_naval_roles_initialized }
 		}
+		set_country_flag = KOR_ai_naval_roles_initialized
+		add_to_array = { ai_ship_roles = token:naval_capital_bc }
+		add_to_array = { ai_ship_roles = token:naval_cruiser_heavy }
+		add_to_array = { ai_ship_roles = token:naval_cruiser_light }
+		add_to_array = { ai_ship_roles = token:naval_screen }
 		add_to_array = { ai_ship_roles = token:naval_submarine }
 	}
 }
-ai_naval_BC/KOR = {
-	if = {
-		limit = {
-			NOT = { has_country_flag = HSD_GEN_BC_1936 }
-			date > 1936.1.1
-		}
-		HSD_GEN_BC_1936_button_effect = yes
-		set_country_flag = HSD_GEN_BC_1936
-	}
-	else_if = {
-		limit = {
-			NOT = { has_country_flag = HSD_GEN_BC_1940 }
-			date > 1940.1.1
-		}
-		HSD_GEN_BC_1943_button_effect = yes
-		set_country_flag = HSD_GEN_BC_1940
-	}
-}	
-ai_naval_CA/KOR = {
-	if = {
-		limit = {
-			NOT = { has_country_flag = HSD_GEN_CA_1936 }
-			date > 1936.1.1
-		}
-		HSD_GEN_CA_1936_button_effect = yes
-		set_country_flag = HSD_GEN_CA_1936
-	}
-	else_if = {
-		limit = {
-			NOT = { has_country_flag = HSD_GEN_CA_1940 }
-			date > 1940.1.1
-		}
-		HSD_GEN_CA_1943_button_effect = yes
-		set_country_flag = HSD_GEN_CA_1940
-	}
-}	
-ai_naval_CL/KOR = {
-	if = {
-		limit = {
-			NOT = { has_country_flag = HSD_GEN_CL_1936 }
-			date > 1936.1.1
-		}
-		HSD_GEN_CL_1940_button_effect = yes
-		set_country_flag = HSD_GEN_CL_1936
-	}
-	else_if = {
-		limit = {
-			NOT = { has_country_flag = HSD_GEN_CL_1940 }
-			date > 1940.1.1
-		}
-		HSD_GEN_CL_1943_button_effect = yes
-		set_country_flag = HSD_GEN_CL_1940
-	}
-}
+
+#当前 BlackICE 已移除 HSD_GEN_BC/CA/CL_*_button_effect。
+#巡洋舰和战列巡洋舰不再调用不存在的按钮效果，其设计由 KOR_navy.txt 和游戏 AI 设计器处理。
 ai_naval_DD/KOR = {
 	if = {
 		limit = {

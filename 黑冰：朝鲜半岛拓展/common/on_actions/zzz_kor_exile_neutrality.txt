@@ -48,4 +48,24 @@ on_actions = {
 			}
 		}
 	}
+
+	#兼容旧存档：上游 KOR_1936 曾把 KOR 的研究槽清零；无论是否已接管，旧存档都补回基础 2 槽。
+	on_monthly = {
+		effect = {
+			if = {
+				limit = {
+					tag = KOR
+					amount_research_slots < 1
+				}
+				add_research_slot = 2
+			}
+			else_if = {
+				limit = {
+					tag = KOR
+					amount_research_slots < 2
+				}
+				add_research_slot = 1
+			}
+		}
+	}
 }

@@ -1,5 +1,5 @@
 #无视民厂数量允许最大化花费
-dont_buy_with_weak_industry = {
+KOR_dont_buy_weak_industry_infantry = {
 	allowed = {
 		tag = KOR
 	}
@@ -25,7 +25,7 @@ dont_buy_with_weak_industry = {
 			ratio > 70
 		}
 		stockpile_ratio = {
-			archetype = recon_equipment #侦查装备
+			archetype = recon_mot_equipment #侦查装备
 			ratio > 70
 		}
 		stockpile_ratio = {
@@ -71,7 +71,7 @@ dont_buy_with_weak_industry = {
 	}
 }
 #取消AI所有购买限制
-KOR_buy_tanks_and_planes_like_crazy = {
+KOR_buy_infantry_and_support = {
 	allowed = {
 		tag = KOR
 	}
@@ -126,12 +126,12 @@ KOR_buy_tanks_and_planes_like_crazy = {
 	#侦查装备
 	ai_strategy = {
 		type = equipment_market_buy
-		equipment_type = recon_equipment
+		equipment_type = recon_mot_equipment
 		value = 800
 	}
 	ai_strategy = {
 		type = equipment_market_buying_threshold
-		id = recon_equipment
+		id = recon_mot_equipment
 		value = 800
 	}
 	#机枪
@@ -224,7 +224,7 @@ KOR_buy_tanks_and_planes_like_crazy = {
 	}
 }
 #驻军维护装备购买限制
-KOR_buy_tanks_and_planes_like_crazy = {
+KOR_buy_garrison_equipment = {
 	allowed = {
 		tag = KOR
 	}

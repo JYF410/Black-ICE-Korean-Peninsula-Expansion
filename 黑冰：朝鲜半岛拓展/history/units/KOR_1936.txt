@@ -1,0 +1,38 @@
+# Override BlackICE's KOR_1936 OOB for this expanded Korea.
+# The upstream OOB unconditionally set KOR to 0 research slots for AI and never restored them
+# after a human took control (for example via tag switching or loading an existing save).
+# KOR's research slots are defined in history/countries/KOR - Korea.txt and focus rewards add more.
+division_template = {
+	name = "Daehanminguk Yuk-gun"
+
+	regiments = {
+		militia = { x = 0 y = 0 }
+		militia = { x = 0 y = 1 }
+		militia = { x = 1 y = 0 }
+		militia = { x = 1 y = 1 }
+		militia = { x = 2 y = 0 }
+		militia = { x = 2 y = 1 }
+	}
+	support = {
+		DIV_HQ = { x = 0 y = 0 }
+		recon_cav = { x = 0 y = 1 }
+	}
+}
+
+### OOB ###
+units = {
+	#Releaseable only
+}
+
+### STARTING PRODUCTION ###
+instant_effect = {
+	add_equipment_production = {
+		equipment = {
+			type = infantry_equipment_0
+			creator = "KOR"
+		}
+		requested_factories = 1
+		progress = 0.79
+		efficiency = 100
+	}
+}

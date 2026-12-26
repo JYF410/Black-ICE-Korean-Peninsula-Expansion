@@ -134,7 +134,7 @@ ai_infantry_templates/KOR = {
 				template_bypass = yes
 			}
 			else = {
-				ai_has_artillery_brigade_med = yes  #必须先解锁科技
+				ai_has_artillery_brigade_med_39 = yes  #必须先解锁科技
 			}
 		}
 		set_temp_variable = { ai_has_added_template = 1 }
@@ -160,7 +160,7 @@ ai_infantry_templates/KOR = {
 				DIV_HQ = { x = 0 y = 0 }
 				recon_cav = { x = 0 y = 1 }
 				engineer = { x = 0 y = 2 }
-				field_hospKORl_cav = { x = 0 y = 3 }
+				field_hospital_cav = { x = 0 y = 3 }
 				anti_air = { x = 1 y = 0 }
 			}
 		}
@@ -180,14 +180,14 @@ ai_motorized_templates/KOR = {
 				template_bypass = yes
 			}
 			else = {	
-				NOT = { has_country_flag = { flag = ai_motorized_templates } }
+				NOT = { has_country_flag = ai_motorized_template }
 				OR = {
 					has_completed_focus = KOR_sov_deep_operations_theory #纵深作战理论
 				}
 			}
 		}
 		set_temp_variable = { ai_has_added_template = 1 } 
-		set_country_flag = { flag = ai_motorized_templates value = 1 }
+		set_country_flag = { flag = ai_motorized_template value = 1 }
 		division_template = {
 			name = "KOR Armor Division I"
 			division_names_group = KOR_MOT_01

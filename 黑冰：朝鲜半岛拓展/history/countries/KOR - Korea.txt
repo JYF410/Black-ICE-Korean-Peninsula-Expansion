@@ -1,4 +1,4 @@
-﻿capital = 525 #South Korea - Seoul or Busan
+capital = 525 #South Korea - Seoul or Busan
 
 oob = "KOR_1936"
 
@@ -19,8 +19,6 @@ if = {
 		not = { has_dlc = "Man the Guns" }
 	}
 	set_technology = {
-		generic_naval_tech = 1
-		generic_naval = 1
 		early_destroyer = 1
 	}
 }
@@ -56,8 +54,6 @@ set_technology = {
 	gw_artillery = 1 #一战火炮
 	interwar_artillery = 1 #驮马牵引车
 	################# ships ################
-	generic_naval_tech = 1
-	generic_naval = 1
 	############### WW1 doctrines ############
 	ww1_infantry = 1
 	infantry_charge = 1

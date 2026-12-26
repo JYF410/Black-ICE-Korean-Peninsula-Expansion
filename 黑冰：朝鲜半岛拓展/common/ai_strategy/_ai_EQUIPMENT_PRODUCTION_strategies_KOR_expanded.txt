@@ -37,7 +37,7 @@ KOR_AC_and_tankette_production = {
 	ai_strategy = { type = equipment_variant_production_factor id = trm_tankette_tank_chassis value = 100 }
 }
 ##AI建造骑兵坦克和轻型坦克的倾向
-KOR_AC_and_tankette_production = {
+KOR_cavalry_and_light_tank_production = {
 	allowed = { tag = KOR }
 	enable = { 
 		KOR = { has_completed_focus = KOR_sov_cavalry_tank_division }

@@ -36,7 +36,7 @@ KOR_garrison = {
 	}
 }
 #KOR在内战爆发时：降低进攻MAN的倾向、提高集中兵力南下的倾向，增加海岸线防御倾向
-KOR_not_attack_MAN = {
+KOR_civil_war_defensive_strategy = {
 	allowed = { tag = KOR }
 	enable = {
 		KOR = {

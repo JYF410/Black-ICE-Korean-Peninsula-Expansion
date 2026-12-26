@@ -680,17 +680,17 @@ characters = {
 			}
 		}
 		advisor={
-			slot = intel_minister
+			slot = political_advisor
 			idea_token = William_Joseph_Donovan_interior_minister
 			on_add = {
-				set_temp_variable = { character = token:KOR_Kim_Koo}
-				set_temp_variable = { slot = token:intel_minister}
-				intel_minister_on_add_effect = yes
+				set_temp_variable = { character = token:KOR_William_Joseph_Donovan}
+				set_temp_variable = { slot = token:political_advisor}
+				political_advisor_on_add_effect = yes
 			} 
 			on_remove = {
-				set_temp_variable = { character = token:KOR_Kim_Koo}
-				set_temp_variable = { slot = token:intel_minister}
-				intel_minister_on_remove_effect = yes
+				set_temp_variable = { character = token:KOR_William_Joseph_Donovan}
+				set_temp_variable = { slot = token:political_advisor}
+				political_advisor_on_remove_effect = yes
 			}
 			available = {
 				has_government = neutrality

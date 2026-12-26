@@ -1,0 +1,6 @@
+# BlackICE 的 ai_update_country_logic 只分发原版已登记的 TAG。
+# 本模组把实现写在 d_ai_logic/KOR 中，这里补上游戏实际调用的入口。
+# ai_logic/KOR 与东亚补充模组里的同名转发内容一致，单独启用或同时启用都可工作。
+ai_logic/KOR = {
+	d_ai_logic/KOR = yes
+}

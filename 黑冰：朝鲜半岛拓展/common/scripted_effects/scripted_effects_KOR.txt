@@ -1,12 +1,12 @@
 #大韩民国临时政府标记flag
-save_cosmetic_tags = {
+KOR_save_cosmetic_tags = {
 	if = {
 		limit = {
 			NOT = {
-				has_country_flag = saved_cosmetic_tags
+				has_country_flag = KOR_saved_cosmetic_tags
 			}
 		}
-		set_country_flag = saved_cosmetic_tags
+		set_country_flag = KOR_saved_cosmetic_tags
 		if = {
 			limit = {
 				has_cosmetic_tag = KOR_CHI_aligned
@@ -15,8 +15,8 @@ save_cosmetic_tags = {
 		}
 	}
 }
-apply_cosmetic_tags = {
-	clr_country_flag = saved_cosmetic_tags
+KOR_apply_cosmetic_tags = {
+	clr_country_flag = KOR_saved_cosmetic_tags
 	if = {
 		limit = {
 			has_country_flag = KOR_CHI_aligned

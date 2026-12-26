@@ -1,5 +1,5 @@
 #无视民厂数量允许最大化花费
-dont_buy_with_weak_industry = {
+KOR_dont_buy_weak_industry_tanks_planes = {
 	allowed = {
 		tag = KOR
 	}
